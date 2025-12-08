@@ -43,13 +43,35 @@ public class Day03
                 var finalNumber = int.Parse(biggestTen.ToString() + biggestUnit.ToString());
                 biggestPerRow.Add(finalNumber);
                 Console.WriteLine("Num: " + finalNumber);
+                // Console.WriteLine("Total: " + biggestPerRow.Sum());
             }
             
             // Method 2
             // From 100 pick 12.
-            
-            
+            List<int> chosenArr = new List<int>;
+            string chosenString = "";
+            const int chosenLength = 12;
+            int charLength = chars.Count;
+            for(int j=0; j<chosenLength){ // for the 12 digits of the answer
+                int startPos = iBiggestPos; // start at 0, or the last picked big thing.
+                int endPos = charLength - (chosenLength-j); // stop before the end, else no space.
+                int iBiggest = 0; // search for biggest
+                int iBiggestPos = startPos; // and where it is
+                for(int i=startPos; i<endPos; i++){ // for this sweep
+                    if(chars(i) > iBiggest){
+                        iBiggest = chars(i);
+                        iBiggestPos = i;
+                    }
+                    if(chars(i) == 9){
+                        break; // optimise.
+                    }
+                };
+                // Biggest number found in this sweep
+                chosenString += iBiggest;
+            }
+            // Full string found for this line.
+            biggestTotal += double.TryParse(chosenString);
         }
-        Console.WriteLine("Total: " + biggestPerRow.Sum());
+        Console.WriteLine("Total: " + biggestTotal.Sum());
     }
 }
