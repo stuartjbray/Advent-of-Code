@@ -1,9 +1,9 @@
-namespace AdventOfCode;
+namespace AdventOfCode_2025;
 using System.IO;
 
 public class Day01
 {
-    public static string folderPath = "C:\\Users\\stuart.bray\\RiderProjects\\AdventOfCode\\AdventOfCode\\";
+    public static string folderPath = AdventOfCode.Inputs.Folder(2025);
 
     public static void Main()
     {
