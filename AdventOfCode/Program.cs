@@ -11,12 +11,15 @@ if (args.Length >= 2)
     day = int.Parse(args[1]);
 }
 
+// Optional third argument picks a different method, e.g. dotnet run -- 2026 1 Main_AI
+string method = args.Length >= 3 ? args[2] : "Main";
+
 var typeName = $"AdventOfCode_{year}.Day{day:00}";
-var main = Type.GetType(typeName)?.GetMethod("Main", Type.EmptyTypes);
+var main = Type.GetType(typeName)?.GetMethod(method, Type.EmptyTypes);
 
 if (main == null)
 {
-    Console.Error.WriteLine($"No solution found: expected a public static Main() on {typeName}");
+    Console.Error.WriteLine($"No solution found: expected a public static {method}() on {typeName}");
     return 1;
 }
 

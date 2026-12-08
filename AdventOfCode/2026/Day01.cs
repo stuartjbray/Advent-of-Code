@@ -30,4 +30,21 @@ public class Day01
         }
         Console.WriteLine("day 1: " + t);
     }
+
+    public static void Main_AI()
+    {
+        // Count how often each number appears (non-numeric lines are skipped).
+        var counts = File.ReadLines(folderPath + "Day01_2.txt")
+            .Where(line => int.TryParse(line, out _))
+            .GroupBy(int.Parse)
+            .Select(g => (Number: g.Key, Count: g.Count()))
+            .ToList();
+
+        // Product of the three numbers at the front of an ordering.
+        static long ProductOfFirst3(IEnumerable<(int Number, int Count)> ordered) =>
+            ordered.Take(3).Aggregate(1L, (product, x) => product * x.Number);
+
+        Console.WriteLine("day 1 part one: " + ProductOfFirst3(counts.OrderByDescending(x => x.Count)));
+        Console.WriteLine("day 1 part two: " + ProductOfFirst3(counts.OrderBy(x => x.Count)));
+    }
 }
