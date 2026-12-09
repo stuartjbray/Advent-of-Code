@@ -1,0 +1,30 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug AoC day",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build",
+            "program": "${workspaceFolder}/AdventOfCode/bin/Debug/net10.0/AdventOfCode.dll",
+            "args": ["${input:year}", "${input:day}"],
+            "cwd": "${workspaceFolder}/AdventOfCode",
+            "console": "internalConsole",
+            "stopAtEntry": false
+        }
+    ],
+    "inputs": [
+        {
+            "id": "year",
+            "type": "promptString",
+            "description": "Year",
+            "default": "2026"
+        },
+        {
+            "id": "day",
+            "type": "promptString",
+            "description": "Day",
+            "default": "3"
+        }
+    ]
+}
