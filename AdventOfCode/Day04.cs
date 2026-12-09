@@ -68,7 +68,7 @@ public class Day04
                     // count neighs                
                     Console.Write(grid2[y][x]);
                 }
-                Console.WriteLine("");
+                Console.WriteLine("--------------");
             }
 
             // Apply grid2 to grid1 - remove accessible rolls
