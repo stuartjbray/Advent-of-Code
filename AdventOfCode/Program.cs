@@ -3,7 +3,7 @@
 // With no arguments, the defaults below are used.
 
 int year = 2026;
-int day = 3;
+int day = 4;
 
 if (args.Length >= 2)
 {

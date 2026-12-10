@@ -36,35 +36,48 @@ public class Day03
                     }
                     else
                     {
-// NOT TESTED YET!!!
 
                         // We have 1 tree selected. This is the first of a top-right pair to check.
                         // find all subsequent trees in the ENTIRE forest to the right+down.
                         for(int row2=row; row2<rowCount; row2++){
                             for(int col2=col+1; col2<colCount; col2++){
                                 if(targets[row2][col2] == '#') { // check if tree.
-                                    // we now have a pair of trees, maybe on a slant... The topMost and rightMost. 
-                                    // TopMost is row/col. RightMost is row2/col2.
-                                    // Search for a matching pair beneath. BottomMost and LeftMost.
-                                    var width = col2 - col;
-                                    var height = row2 - row;
-                                    var furthestDist = width + height; // diagonal dist.
 
-                                    int foundOthers = 0;
-                                    // Find the bottomMost.
-                                    if(row+furthestDist < rowCount){
-                                        if(targets[row+furthestDist][col2-height] == '#'){
-                                            foundOthers++;
+                                    // Dumb case - if on the same row
+                                    if(row2 == row){
+                                        var width = col2 - col;
+                                        if(row+width < rowCount){
+                                            if(targets[row+width][col] == '#' && targets[row+width][col2] == '#'){
+                                                boxCount++;
+                                            }
                                         }
                                     }
-                                    // Find the leftMost
-                                    if(col2-furthestDist >= 0){
-                                        if(targets[row + width][col2-furthestDist] == '#'){
-                                            foundOthers++;
+                                    else
+                                    {
+                                        // Fancy diagonal case.
+                                        // we now have a pair of trees, maybe on a slant... The topMost and rightMost. 
+                                        // TopMost is row/col. RightMost is row2/col2.
+                                        // Search for a matching pair beneath. BottomMost and LeftMost.
+                                        var width = col2 - col;
+                                        var height = row2 - row;
+                                        var furthestDist = width + height; // diagonal dist.
+
+                                        int foundOthers = 0;
+                                        // Find the bottomMost.
+                                        if(row+furthestDist < rowCount && col2-height >= 0){
+                                            if(targets[row+furthestDist][col2-height] == '#'){
+                                                foundOthers++;
+                                            }
                                         }
-                                    }
-                                    if (foundOthers == 2){
-                                        boxCount++;
+                                        // Find the leftMost
+                                        if(row + width < rowCount && col2-furthestDist >= 0){
+                                            if(targets[row + width][col2-furthestDist] == '#'){
+                                                foundOthers++;
+                                            }
+                                        }
+                                        if (foundOthers == 2){
+                                            boxCount++;
+                                        }
                                     }
                                 }
                             }
