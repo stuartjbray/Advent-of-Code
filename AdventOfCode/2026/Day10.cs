@@ -22,8 +22,8 @@ public class Day10
             }
         }
         var totalCount = 0;
-        foreach(var maze in mazes){
-            totalCount += maze.Solve();
+        foreach(Maze m in mazes){
+            totalCount += m.Solve();
         }
 
         Console.WriteLine("day 3: " + totalCount);
@@ -33,16 +33,16 @@ public class Day10
     {
         int rowCount = 0;
         int colCount = 0;
-        List<string> lines;
+        public List<string> lines;
         public int Solve(){
-            rowCount = lines.length;
-            colCount = lines[0].length;
+            rowCount = lines.Count;
+            colCount = lines[0].Length;
 
             // --- Djikstra
             List<string> distanceToExit = new List<string>();
 
 
-
+            return 0;
 
         }
     }
