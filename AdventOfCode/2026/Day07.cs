@@ -1,6 +1,6 @@
 namespace AdventOfCode_2026;
 
-public class DayXX
+public class Day07
 {
     public static string folderPath = AdventOfCode.Inputs.Folder(2026);
 

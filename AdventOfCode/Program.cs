@@ -3,7 +3,7 @@
 // With no arguments, the defaults below are used.
 
 int year = 2026;
-int day = 4;
+int day = 5;
 
 if (args.Length >= 2)
 {
@@ -24,5 +24,6 @@ if (main == null)
 }
 
 Console.WriteLine($"--- {year} Day {day:00} ---");
-main.Invoke(null, null);
+// DoNotWrapExceptions: errors surface at the real line in DayNN.cs, not here.
+main.Invoke(null, System.Reflection.BindingFlags.DoNotWrapExceptions, null, null, null);
 return 0;

@@ -9,8 +9,10 @@
                 "build",
                 "${workspaceFolder}/AdventOfCode/AdventOfCode.csproj",
                 "/property:GenerateFullPaths=true",
-                "/consoleloggerparameters:NoSummary"
+                "/consoleloggerparameters:NoSummary",
+                "-nodeReuse:false"
             ],
+            "runOptions": { "instancePolicy": "terminateOldest" },
             "problemMatcher": "$msCompile",
             "group": { "kind": "build", "isDefault": true }
         }

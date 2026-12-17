@@ -24,7 +24,7 @@
             "id": "day",
             "type": "promptString",
             "description": "Day",
-            "default": "3"
+            "default": "4"
         }
     ]
 }

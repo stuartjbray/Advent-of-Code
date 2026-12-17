@@ -5,44 +5,55 @@ public class Day04 {
 
     public static void Main() {
         // Load data
-        var codeLines = File.ReadAllLines(folderPath + "Day04_1.txt");
+        var codeLines = File.ReadAllLines(folderPath + "Day04_2.txt");
         var totalCount = 0;
 
-        // what is the smallest starting set, which if repeated would match the rest.
-        // foreach (var c in codeLines) {
-        //     totalCount += CountBarCode(c);
-        // }
+        var partTwo = true;
 
-        totalCount = CountBarCode("rgbrgbrgb");
+        if(!partTwo) {
+            foreach (var c in codeLines) {
+                totalCount += CountBarCode(c);
+                // Console.WriteLine("...  " + totalCount);
+            }
+            Console.WriteLine("total: " + totalCount);
+            return;
+        }
+
+
+        // what is the smallest starting set, which if repeated would match the rest.
+        var s = "";
+        foreach (var c in codeLines) {
+            s += c;
+        }
+        totalCount += CountBarCode(s);
 
         Console.WriteLine("total: " + totalCount);
     }
+
     static int CountBarCode(string s) {
         for (int i = 1; i < s.Length; i++) {
             // if s was chopped into i length bits, would any non '?' clash?
 
-// TODO - rethink the below.
-
-
-            var usedChar = "";     
-            for (int j = 0; j < s.Length; j += i) {
-                if (s[j] != '?') {
-                    if (usedChar == "") {
-                        usedChar = s[j].ToString(); // first non? found.
-                    } else {
-                        if (s[j].ToString() != usedChar) {
-                            // this i does not work! Move to next i and try that
-                            continue;
-                        }
-                    }
-                }
-                // if reached the end without a 'continue' fail. then success!
-                if(j >= s.Length)
-                {
-                    return (i);                    
+            // put all j mod i chars into a list of strings.
+            var chunks = Enumerable.Repeat("", i).ToList();
+            for (int j = 0; j < s.Length; j++) {
+                // Console.WriteLine("j: " + j + " i: " + i + " j mod i: " + (j % i) + " s.Substring(j, 1): " + s.Substring(j, 1));
+                chunks[j % i] += s.Substring(j, 1);
+            }
+            // now check each chunk for more than one non '?'.
+            var clash = false;
+            foreach (var c in chunks) {
+                var nonQ = c.Where(x => x != '?').Distinct().ToList();
+                if (nonQ.Count > 1) {
+                    clash = true;
+                    break;
                 }
             }
-        }
+
+            if (!clash) {
+                return i;
+             }
+           } 
         return s.Length; // return worst case.
     }
 }
